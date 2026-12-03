@@ -96,10 +96,10 @@ with st.sidebar:
     st.header("Your costs")
     meeting_usd = st.number_input("Cost of a meeting that goes nowhere ($)", min_value=50, max_value=5000,
                                   value=int(meta["meeting_cost_usd"]), step=50,
-                                  help="Associate time for prep, the meeting, and notes. Assumed ~3 hours at ~$100/hour.")
+                                  help="About 4 hours of associate time (research, meeting, notes, write-up) at about $75/hour: a ~$100K median base salary (Payscale) plus bonus and benefits, over ~2,000 hours a year.")
     ratio = st.slider("A missed exit costs how many wasted meetings?", min_value=2, max_value=50,
                       value=int(meta["cost_fn"] / meta["cost_fp"]), step=1,
-                      help="The checkpoint assumption is 10: missing a startup that exits is at least 10x worse than one wasted meeting.")
+                      help="Default 10, a conservative floor: venture returns are hits-driven (about 4% of financings return 10x or more, per Correlation Ventures), so missing a future exit costs far more than one wasted meeting.")
     c_fp, c_fn = float(meeting_usd), float(meeting_usd) * ratio
     st.header("Meeting threshold")
     T = st.slider("Take the meeting if the predicted exit chance is at least", min_value=0.02, max_value=0.40,

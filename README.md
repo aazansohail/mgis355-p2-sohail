@@ -35,6 +35,6 @@ jupyter nbconvert --to notebook --execute model.ipynb --inplace   # optional: re
 streamlit run app.py
 ```
 
-Tested with Python 3.13 and the exact versions in `requirements.txt`.
+Needs Python 3.11 or newer for the pinned versions. Tested with Python 3.13 and the exact versions in `requirements.txt`. Also checked on Python 3.12 with pandas 2.2 and scikit-learn 1.6: the shipped model's numbers are identical (details in `verification.md`).
 
 Data attribution: Crunchbase 2013 Snapshot © 2013, licensed CC BY, via kaggle.com/datasets/justinas/startup-investments.

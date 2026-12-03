@@ -64,3 +64,5 @@ The last two show the other half of the rule: **no jump is not proof of innocenc
 ## Reproducibility
 
 `model.ipynb` was run twice: once in the development environment and once in a fresh virtual environment built only from `requirements.txt` (plus `nbconvert`/`ipykernel` to execute it) in a clean copy of the repo. Every printed output was identical, and `app_data/test_scored.csv` and `app_data/meta.json` had identical MD5 hashes.
+
+**Older-library check** (Python 3.12, pandas 2.2, scikit-learn 1.6, a Colab-style setup): every number for the baseline and the shipped logistic regression is identical, and `app_data/test_scored.csv` has the same MD5. Only the gradient-boosted comparison moves in the third decimal (AUC 0.678, cost 1,198 units at a 0.125 threshold, vs 0.677 / 1,200 / 0.115), because that algorithm's internals changed between versions. It still loses to logistic regression (0.680 / 1,174), so the shipping decision does not change.

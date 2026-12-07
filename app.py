@@ -46,8 +46,7 @@ STAGE_LABELS = {
     "series-b-or-later": "Series B or later",
     "venture-unlabeled": "Venture round, series not stated",
     "debt": "Debt round",
-    "grant": "Grant",
-    "other": "Other (private equity, crowdfunding, secondary)",
+    "other": "Grant or other (rare in training, scored as one group)",
 }
 COUNTRY_LABELS = {
     "USA": "United States", "GBR": "United Kingdom", "CAN": "Canada", "ISR": "Israel",
@@ -135,9 +134,12 @@ with tab_score:
         age = st.slider("Company age at the round (years)", min_value=0.0, max_value=float(np.floor(r["company_age_years"][1])),
                         value=2.0, step=0.5, disabled=age_unknown)
     with c3:
-        cats = list(meta["categories"]["category"])
+        # Only industries with 30+ training rows get their own weight; the rest share one "rare" group,
+        # so they are offered as a single option instead of many that would all score the same.
+        cats = [c for c, n in meta["categories"]["category"].items() if n >= 30] + ["rare_grouped"]
         category = st.selectbox("Industry", cats, index=cats.index("software"),
-                                format_func=lambda c: c.replace("_", " ") + ("" if meta["categories"]["category"][c] >= 30 else " (rare in training)"))
+                                format_func=lambda c: "Another industry (rare in training, scored as one group)" if c == "rare_grouped"
+                                else "Not recorded" if c == "unknown" else c.replace("_", " "))
         countries = [c for c in COUNTRY_LABELS if c in meta["categories"]["country"]]
         country = st.selectbox("Headquarters country", countries, index=countries.index("USA"), format_func=COUNTRY_LABELS.get)
         if country == "USA":

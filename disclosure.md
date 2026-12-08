@@ -1,6 +1,6 @@
 # AI disclosure
 
-**Agent used:** Claude (Anthropic), in an agent session that could run code.
+**AI tool used:** Claude (Anthropic), as a coding assistant that could run code.
 
 ## What I did
 - **Framed the problem.** I chose startup-exit prediction because VC screening is a real one-case-at-a-time decision: meet or pass, before the outcome is known. In my checkpoint (Nov 15) I set the decision, the grain ("one row per company, as of its first funding round") and the target (acquired or IPO within 5 years).
@@ -13,9 +13,10 @@
 - **Shipped it.** I created the GitHub repository and the Streamlit deployment under my own accounts, and I recorded and narrated the video myself.
 
 ## What the agent did
-- **Data access.** Kaggle downloads were blocked in its sandbox, so it used a public GitHub mirror of the same Kaggle files. It checked the mirror two ways: an MD5 match against a second, independent mirror, and every row count matching my checkpoint.
-- **Code.** It wrote `make_extracts.py`, `model.ipynb` and `app.py` from my checkpoint decisions. It ran the notebook twice in separate environments (identical outputs) and tested the app headlessly.
-- **Data problems and docs.** It found data problems 2 to 6 in `data.md`, and drafted the model card, data note and verification log from the notebook's outputs.
+I used it to turn my checkpoint decisions into working code and first drafts.
+- **Data access.** Kaggle downloads were blocked in its sandbox, so it pulled the same Kaggle files from a public GitHub mirror. It checked the mirror two ways: an MD5 match against a second, independent mirror, and every row count matching my checkpoint.
+- **Code.** It wrote `make_extracts.py`, `model.ipynb` and `app.py` to implement my checkpoint decisions (grain, target, features, split, baseline and costs). It ran the notebook twice in separate environments (identical outputs) and tested the app headlessly.
+- **Data checks and first drafts.** It flagged data problems 2 to 6 in `data.md`, and wrote first drafts of the model card, data note and verification log from the notebook's outputs.
 
 ## Where I overrode the agent
 The agent's app put every category seen in training into the dropdowns, including industries and round types with fewer than 30 training rows. The model lumps all of those into one shared "rare" group, so they score identically: nanotech, legal and any other rare industry all give 18.5% for the same startup, and "grant" and "other" both give 21.5%. A user comparing them would read a difference that isn't there. I limited the dropdowns to the categories the model learned separately, plus one clearly labelled "rare, scored as one group" option for each.
